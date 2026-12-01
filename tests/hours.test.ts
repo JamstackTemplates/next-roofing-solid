@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, hoursSummary, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => (day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' }));
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
@@ -28,8 +27,9 @@ test('missing/invalid zones stay neutral and DST changes preserve local service 
   assert.equal(at('2026-11-01T14:00:00Z'), 'Open now · until 17:00');
 });
 
-test('Ridgeway Slate & Seam hours handle Portland schedule boundaries, Sunday wrap, and Pacific DST', () => {
-  const pdx = (iso: string) => openingLabel(business.hours, 'America/Los_Angeles', new Date(iso));
+test('Parsed hours handle schedule boundaries, Sunday wrap, and Pacific DST', () => {
+  const schedule = parseOpeningHours('Mo-Fr 07:00–17:30; Sa 08:00–13:00');
+  const pdx = (iso: string) => openingLabel(schedule, 'America/Los_Angeles', new Date(iso));
   // Standard time (PST = UTC-8): Monday 07:00 local = 15:00Z
   assert.equal(pdx('2026-11-16T14:59:00Z'), 'Closed · opens today at 07:00');
   assert.equal(pdx('2026-11-16T15:00:00Z'), 'Open now · until 17:30');
@@ -48,4 +48,11 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   }
   assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(() => validateHours(hours.map(x => (x.day === 'Tuesday' ? { ...x, closes: undefined } : x))), /Tuesday/);
+});
+
+test('hours summary groups adjacent days and omits closed days', () => {
+  const schedule = parseOpeningHours('Mo-Tu 09:30–18:30; Th 09:30–18:30; Fr 10:00–16:00');
+  assert.equal(hoursSummary(schedule), 'Mon–Tue 09:30–18:30 · Thu 09:30–18:30 · Fri 10:00–16:00');
+  assert.equal(hoursSummary(parseOpeningHours('')), '');
+  assert.equal(openingLabel([], 'Europe/London'), 'See opening hours');
 });

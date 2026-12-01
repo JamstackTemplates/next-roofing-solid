@@ -29,7 +29,7 @@ export function ProjectLedger({
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
               <span className="font-bold text-accent-ink">{project.jobCode}</span>
               <span className="text-muted">
-                {project.neighborhood} · {project.year}
+                {project.neighborhood && `${project.neighborhood} · `}{project.year}
               </span>
             </div>
 

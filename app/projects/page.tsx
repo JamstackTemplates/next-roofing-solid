@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { business } from '../../content/business';
-import { projects } from '../../content/projects';
+import { projects, projectsAreExamples } from '../../content/projects';
 import { services } from '../../content/services';
 import { GoogleMap } from '../../components/google-map';
 import { HoursTable } from '../../components/hours-table';
@@ -11,8 +11,9 @@ import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description:
-    'Completed residential and commercial roofing projects across Laurelhurst, Irvington, Lake Oswego, Sellwood, and Portland’s Pearl District.',
+  description: projectsAreExamples
+    ? 'Example roofing job sheets for pitched and flat roofs.'
+    : 'Completed roofing projects for residential and commercial properties.',
   alternates: { canonical: absoluteUrl('/projects/') },
 };
 
@@ -20,13 +21,14 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHead
-        eyebrow="Completed Roofs Archive"
-        specLabel={`${projects.length} DOCUMENTED BUILDS`}
-        title="Field job sheets from across the Portland metro."
+        eyebrow={projectsAreExamples ? 'Project examples' : 'Completed roofs archive'}
+        specLabel={`${projects.length} ${projectsAreExamples ? 'EXAMPLE JOBS' : 'DOCUMENTED BUILDS'}`}
+        title={projectsAreExamples ? 'Example roofing job sheets.' : 'Field job sheets from completed roofs.'}
       >
         <p>
-          Every roof we install is logged with its slope pitch, area in squares, weather issue
-          resolved, and sheet-metal detailing.
+          {projectsAreExamples
+            ? 'These examples show roof pitch, area, the issue addressed and the work involved.'
+            : 'Our job sheets record roof pitch, area, the issue addressed and the work completed.'}
         </p>
       </PageHead>
 
@@ -34,49 +36,35 @@ export default function ProjectsPage() {
         <ProjectLedger items={projects} services={services} />
       </section>
 
-      {/* Service Area, Yard Map, and Office Hours */}
       <section className="border-t border-line-strong bg-bg-band py-16">
-        <div className="wrap grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="eyebrow">Service Area &amp; Yard</p>
-            <h2 className="mt-2 text-3xl font-extrabold">
-              Serving Portland &amp; the Willamette Valley.
+        <div className={`wrap grid gap-10 ${business.address ? 'lg:grid-cols-12' : ''}`}>
+          <div className={business.address ? 'lg:col-span-5' : 'max-w-2xl'}>
+            <h2 className="text-3xl font-extrabold">
+              {business.serviceArea ? `Serving ${business.serviceArea}` : 'Request an inspection in your area'}
             </h2>
-            <p className="mt-3 text-sm text-muted">
-              Our sheet-metal brake shop and sample showroom sit in Portland’s Pearl District.
-              Crews dispatch daily across the metro area:
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {business.serviceAreas.map(area => (
-                <li key={area} className="spec-tag">
-                  {area}
-                </li>
-              ))}
-            </ul>
-
+            {business.serviceLocations.length > 0 && <ul className="mt-5 flex flex-wrap gap-2" aria-label="Towns we serve">
+              {business.serviceLocations.map(area => <li key={area} className="spec-tag">{area}</li>)}
+            </ul>}
+            {business.hours.length > 0 && <div className="mt-6">
+              <HoursTable hours={business.hours} heading={business.address ? undefined : "Office hours"} />
+            </div>}
             <div className="mt-6">
-              <HoursTable hours={business.hours} />
-            </div>
-
-            <div className="mt-6">
-              <SiteLink href="/contact/" className="button">
-                Request an inspection in your area
-              </SiteLink>
+              <SiteLink href="/contact/" className="button">Request a roof inspection</SiteLink>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          {business.address && <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-ui border border-line-strong bg-surface">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 font-mono text-xs">
                 <span className="font-bold text-ink">YARD LOCATION</span>
-                <span className="text-muted">{business.address.formatted}</span>
+                <address className="not-italic text-muted">{business.formattedAddress}</address>
               </div>
               <GoogleMap
-                address={business.address.formatted}
-                title={`${business.name} yard and showroom at ${business.address.formatted}`}
+                address={business.mapAddress}
+                title={`${business.name} yard and showroom at ${business.formattedAddress}`}
               />
             </div>
-          </div>
+          </div>}
         </div>
       </section>
     </>

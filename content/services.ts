@@ -1,5 +1,7 @@
+import { business } from './business.ts';
+
 /**
- * Roofing systems and repair services offered by Ridgeway Slate & Seam.
+ * Roofing systems and repair service catalogue.
  *
  * Owner editing guide:
  * - Update `pricePerSquareUsd` (cost per 100 sq ft "roofing square" in USD) or `startingPriceUsd`
@@ -38,7 +40,7 @@ export interface RoofingService {
   profile: MaterialProfile;
   /** Concise description of the system and where it excels. */
   summary: string;
-  /** Typical service life in the Pacific Northwest climate. */
+  /** Typical service life. */
   lifespan: string;
   /** Rated wind uplift resistance in MPH, if applicable to full roof assemblies. */
   windRatingMph?: number;
@@ -46,6 +48,8 @@ export interface RoofingService {
   bestPitch: string;
   /** Material and workmanship warranty summary. */
   warranty: string;
+  /** Whether the general workmanship warranty applies. */
+  workmanship?: boolean;
   /** Guide price range per roofing square (100 sq ft) in USD, for full systems. */
   pricePerSquareUsd?: PriceRange;
   /** Starting guide price in USD for fixed-scope repairs or sheet-metal work. */
@@ -73,11 +77,12 @@ export const services: readonly RoofingService[] = [
     category: 'pitched',
     profile: 'shingle',
     summary:
-      'Heavyweight dimensional laminate shingles over high-temp ice-and-water eaves and continuous ridge ventilation. Built for heavy Oregon winter rain and moss resistance.',
+      'Heavyweight dimensional laminate shingles over high-temp ice-and-water eaves and continuous ridge ventilation. Built for heavy winter rain and moss resistance.',
     lifespan: '30–40 yrs',
     windRatingMph: 130,
     bestPitch: '4:12 to 12:12',
-    warranty: '50-yr material · 10-yr workmanship',
+    warranty: '50-yr material',
+    workmanship: true,
     pricePerSquareUsd: { min: 540, max: 680 },
     leadTime: '1–2 weeks',
     available: true,
@@ -94,7 +99,8 @@ export const services: readonly RoofingService[] = [
     lifespan: '50+ yrs',
     windRatingMph: 140,
     bestPitch: '2:12 to 12:12',
-    warranty: '40-yr finish · 10-yr workmanship',
+    warranty: '40-yr finish',
+    workmanship: true,
     pricePerSquareUsd: { min: 1150, max: 1450 },
     leadTime: '2–3 weeks',
     available: true,
@@ -111,7 +117,8 @@ export const services: readonly RoofingService[] = [
     lifespan: '75–100 yrs',
     windRatingMph: 140,
     bestPitch: '6:12 to 14:12',
-    warranty: '75-yr stone · 10-yr workmanship',
+    warranty: '75-yr stone',
+    workmanship: true,
     pricePerSquareUsd: { min: 1950, max: 2600 },
     leadTime: '4–6 weeks',
     available: true,
@@ -128,7 +135,8 @@ export const services: readonly RoofingService[] = [
     lifespan: '25–30 yrs',
     windRatingMph: 120,
     bestPitch: '1/4:12 to 2:12',
-    warranty: '20-yr NDL · 10-yr workmanship',
+    warranty: '20-yr NDL',
+    workmanship: true,
     pricePerSquareUsd: { min: 780, max: 980 },
     leadTime: '2–3 weeks',
     available: true,
@@ -159,7 +167,8 @@ export const services: readonly RoofingService[] = [
       'Shop-fabricated 6-inch half-round copper or pre-weathered zinc gutters with soldered miters, heavy bronze hangers, and oversized downspouts sized for cloudbursts.',
     lifespan: '40+ yrs',
     bestPitch: 'Eave & fascia fit',
-    warranty: '10-yr workmanship',
+    warranty: '',
+    workmanship: true,
     startingPriceUsd: 1450,
     leadTime: '1–2 weeks',
     available: true,
@@ -173,6 +182,11 @@ const usd = new Intl.NumberFormat('en-US', {
 });
 
 /** Formats a service's guide price consistently in USD. */
+export function serviceWarranty(service: RoofingService): string {
+  const workmanship = service.workmanship ? business.workmanshipWarranty : '';
+  return [service.warranty, workmanship].filter(Boolean).join(' · ');
+}
+
 export function formatServicePrice(service: RoofingService): string {
   if (service.pricePerSquareUsd) {
     return `${usd.format(service.pricePerSquareUsd.min)}–${usd.format(service.pricePerSquareUsd.max)} / sq`;
@@ -198,7 +212,7 @@ export function validateServices(items: readonly RoofingService[]): void {
     }
     seen.add(item.id);
 
-    for (const field of ['name', 'specCode', 'summary', 'lifespan', 'bestPitch', 'warranty', 'leadTime'] as const) {
+    for (const field of ['name', 'specCode', 'summary', 'lifespan', 'bestPitch', 'leadTime'] as const) {
       if (!item[field] || !item[field].trim()) {
         throw new Error(`services[${item.id}]: ${field} is required`);
       }

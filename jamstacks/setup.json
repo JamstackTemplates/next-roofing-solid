@@ -1,0 +1,696 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Business name",
+        "maxLength": 70,
+        "ui": {
+          "autocomplete": "organization"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Site description",
+        "maxLength": 240,
+        "description": "The description shown in search results and shared links.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 320,
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 160,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "A short name for the region you cover."
+      },
+      "serviceLocations": {
+        "type": "string",
+        "title": "Towns and neighbourhoods served",
+        "maxLength": 400,
+        "description": "Enter one place per line.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Yard or showroom address",
+        "description": "Leave blank if you do not publish a physical yard or showroom.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 96,
+            "ui": {
+              "autocomplete": "address-line1"
+            }
+          },
+          "district": {
+            "type": "string",
+            "title": "Neighbourhood or district",
+            "maxLength": 50
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 60,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "State or region",
+            "maxLength": 60,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode or ZIP code",
+            "maxLength": 20,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Office hours",
+        "description": "Regular hours for enquiries and visits. Leave a day blank when closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      },
+      "licence": {
+        "type": "string",
+        "title": "Contractor licence or credentials",
+        "maxLength": 110,
+        "description": "Enter the exact credentials you publish. Use “ · ” to separate a short reference from supporting details."
+      },
+      "establishedYear": {
+        "type": "string",
+        "title": "Year established",
+        "maxLength": 4,
+        "ui": {
+          "placeholder": "2009"
+        }
+      },
+      "workmanshipWarranty": {
+        "type": "string",
+        "title": "Workmanship warranty",
+        "maxLength": 100,
+        "description": "Enter the short wording you use to describe your workmanship cover, if offered."
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Business time zone",
+        "maxLength": 100,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      }
+    },
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ]
+  },
+  "files": {
+    "content/business.ts": "607a7166c849fbd658dc94cd64c63662260dadd8fe1d0edf986b67af6eafc73f",
+    "content/projects.ts": "1baa0ff3dbd185f53e759bd637a0fcd60e46296050ef13411aaa900d24502ff1",
+    "site.config.json": "75b259f61766668d526b430ae6659dfb7c66598d428d8fb66082c34cbe1671b3"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Roofs built to outlast the storm.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Standing-seam metal, Grade S1 quarry slate, architectural composite shingles, and heat-welded flat membranes — fabricated with shop-bent copper and zinc flashing for Pacific Northwest winters.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"estimates@ridgewayslate.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(503) 555-0194\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Portland & Willamette Valley\"",
+      "format": "tsValue"
+    },
+    "serviceLocations": {
+      "file": "content/business.ts",
+      "find": "\"Portland Metro\\nLake Oswego\\nBeaverton\\nTigard\\nMilwaukie\\nOregon City\\nVancouver, WA\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"418 NW 11th Ave\\nPearl District\\nPortland\\nOR\\n97209\\nUS\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<streetAddress>[^\\n]*)\\n(?<district>[^\\n]*)\\n(?<addressLocality>[^\\n]*)\\n(?<addressRegion>[^\\n]*)\\n(?<postalCode>[^\\n]*)\\n(?<addressCountry>[^\\n]*)",
+        "fields": {
+          "streetAddress": "streetAddress",
+          "district": "district",
+          "addressLocality": "addressLocality",
+          "addressRegion": "addressRegion",
+          "postalCode": "postalCode",
+          "addressCountry": "addressCountry"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.district"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressLocality"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressRegion"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.postalCode"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressCountry"
+            ]
+          }
+        ],
+        "unlessEmpty": [
+          "address.streetAddress"
+        ],
+        "empty": ""
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 07:00–17:30; Sa 08:00–13:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    },
+    "licence": {
+      "file": "content/business.ts",
+      "find": "\"Oregon CCB #214890 · Licensed, Bonded & Insured\"",
+      "format": "tsValue"
+    },
+    "establishedYear": {
+      "file": "content/business.ts",
+      "find": "\"1998\"",
+      "format": "tsValue"
+    },
+    "workmanshipWarranty": {
+      "file": "content/business.ts",
+      "find": "\"10-year workmanship warranty\"",
+      "format": "tsValue"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    }
+  },
+  "textReplacements": [
+    {
+      "file": "content/business.ts",
+      "find": "\"Roofs built to outlast the storm.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name"
+      ],
+      "replace": "Roofing built for the long term."
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Standing-seam metal, Grade S1 quarry slate, architectural composite shingles, and heat-welded flat membranes — fabricated with shop-bent copper and zinc flashing for Pacific Northwest winters.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea"
+      ],
+      "replace": "Explore our roofing systems and request an inspection for leaks, storm damage or a full replacement. We’ll explain what we find and set out the options in writing."
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"(503) 555-0194\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Portland & Willamette Valley\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name",
+        "address"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Portland Metro\\nLake Oswego\\nBeaverton\\nTigard\\nMilwaukie\\nOregon City\\nVancouver, WA\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"418 NW 11th Ave\\nPearl District\\nPortland\\nOR\\n97209\\nUS\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Oregon CCB #214890 · Licensed, Bonded & Insured\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name",
+        "address"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"1998\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"10-year workmanship warranty\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "export const projectsAreExamples = false;",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "export const projectsAreExamples = true;"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'laurelhurst-craftsman-slate'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "'craftsman-slate'"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'Laurelhurst Craftsman Re-Roof'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "'Craftsman Slate Re-Roof'"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'Laurelhurst, Portland'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "''"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'irvington-standing-seam'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "'residential-standing-seam'"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'Irvington Standing-Seam Conversion'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "'Residential Standing-Seam Conversion'"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'Irvington, Portland'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "''"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'lake-oswego-architectural'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "'wind-rated-architectural'"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'Lake Oswego Wind-Rated Replacement'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "'Wind-Rated Shingle Replacement'"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'Lake Oswego'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "''"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'pearl-warehouse-tpo'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "'loft-flat-membrane'"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'Pearl District Lofts Flat Membrane'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "'Loft Flat-Roof Membrane'"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'Pearl District, Portland'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "''"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'sellwood-cedar-to-metal'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "'cedar-to-metal'"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'Sellwood Modern Shed-Roof Seam'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "'Modern Shed-Roof Standing Seam'"
+    },
+    {
+      "file": "content/projects.ts",
+      "find": "'Sellwood, Portland'",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "serviceLocations"
+      ],
+      "replace": "''"
+    }
+  ]
+}

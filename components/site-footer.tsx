@@ -1,5 +1,7 @@
 import { business } from '../content/business';
 import { BrandMark } from './art/brand-mark';
+import { projectsAreExamples } from '../content/projects';
+import { hoursSummary } from '../lib/hours';
 import { SiteLink } from './site-link';
 
 export function SiteFooter() {
@@ -16,23 +18,19 @@ export function SiteFooter() {
           <p className="mt-4 max-w-sm text-sm text-slate-band-muted">
             {business.introduction}
           </p>
-          <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-slate-band-copper">
-            {business.licence}
-          </p>
+          {business.licence && <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-slate-band-copper">{business.licence}</p>}
         </div>
 
         <div className="md:col-span-4">
           <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-slate-band-muted">
-            Yard &amp; Office
+            {business.address ? 'Yard & office' : 'Contact'}
           </h2>
-          <p className="mt-3 text-sm text-slate-band-ink">{business.address.formatted}</p>
-          <p className="mt-2 text-sm text-slate-band-muted">
-            Mon–Fri 07:00–17:30 · Sat 08:00–13:00
-          </p>
+          {business.address && <address className="mt-3 text-sm not-italic text-slate-band-ink">{business.formattedAddress}</address>}
+          {business.hours.length > 0 && <p className="mt-2 text-sm text-slate-band-muted">{hoursSummary(business.hours)}</p>}
           <div className="mt-3 flex flex-col gap-1 text-sm">
             {business.phone ? (
               <a
-                href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                href={`tel:${business.phoneTel}`}
                 className="font-mono text-slate-band-ink underline decoration-accent hover:text-white"
               >
                 {business.phone}
@@ -59,7 +57,7 @@ export function SiteFooter() {
               Roof systems &amp; services
             </SiteLink>
             <SiteLink href="/projects/" className="text-slate-band-ink hover:text-slate-band-accent">
-              Completed roofs
+              {projectsAreExamples ? 'Project examples' : 'Completed roofs'}
             </SiteLink>
             <SiteLink href="/contact/" className="text-slate-band-ink hover:text-slate-band-accent">
               Request an inspection
@@ -70,7 +68,7 @@ export function SiteFooter() {
 
       <div className="border-t border-slate-band-line">
         <div className="wrap flex flex-wrap items-center justify-between gap-4 py-5 text-xs text-slate-band-muted">
-          <p>© {business.name} · {business.address.city}, {business.address.region}</p>
+          <p>© {business.name}{business.addressLocality && ` · ${business.addressLocality}`}</p>
           <span title="Made with love by jamstacks.net">
             with <span role="img" aria-label="love">❤️</span>{' '}
             <a

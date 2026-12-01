@@ -15,13 +15,13 @@ export const roofingFaq: readonly FaqItem[] = [
     id: 'square-pricing',
     question: 'What is a "roofing square" in your guide pricing?',
     answer:
-      'One roofing square equals 100 square feet of roof surface. A typical 2,000 sq ft Portland home has between 22 and 32 squares depending on roof pitch, eaves, and dormers. Final quotes are written only after an on-site measurement.',
+      'One roofing square equals 100 square feet of roof surface. A typical 2,000 sq ft home has between 22 and 32 squares depending on roof pitch, eaves, and dormers. Final quotes are written only after an on-site measurement.',
   },
   {
     id: 'rain-season',
-    question: 'Can you replace a roof during Portland’s rainy season?',
+    question: 'Can you replace a roof in the rainy season?',
     answer:
-      'Yes. We stage tear-offs section by section and dry-in exposed decking with self-adhering ice-and-water membrane and synthetic underlayment before rain arrives, watching hourly marine forecasts before opening any slope.',
+      'Yes. We stage tear-offs section by section and dry-in exposed decking with self-adhering ice-and-water membrane and synthetic underlayment before rain arrives, checking the local forecast before opening any slope.',
   },
   {
     id: 'tear-off-cleanup',
@@ -31,8 +31,8 @@ export const roofingFaq: readonly FaqItem[] = [
   },
   {
     id: 'warranty-coverage',
-    question: 'How does your 10-year workmanship warranty work?',
+    question: 'How do material and workmanship warranties differ?',
     answer:
-      'Manufacturer warranties cover material defects; our 10-year workmanship warranty covers our installation — including every valley, skylight curb, chimney step-flashing, and ridge vent — and is transferable once if you sell your home.',
+      'Material coverage comes from the manufacturer. Workmanship coverage applies to installation. Ask for the written terms for your roof system before work starts.',
   },
 ];

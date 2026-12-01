@@ -9,6 +9,7 @@ export function HoursTable({
   hours: readonly OpeningHours[];
   heading?: string;
 }) {
+  if (!hours.length) return null;
   return (
     <div className="rounded-ui border border-line-strong bg-surface p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">

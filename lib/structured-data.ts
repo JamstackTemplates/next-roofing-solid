@@ -4,6 +4,8 @@ import { absoluteUrl } from './paths.ts';
 /** RoofingContractor schema derived from typed business content. */
 export function businessStructuredData() {
   const url = absoluteUrl('/');
+  const { address, serviceArea, serviceLocations } = business;
+  const served = serviceLocations.length ? serviceLocations : serviceArea ? [serviceArea] : [];
   const openingHoursSpecification = business.hours
     .filter(entry => entry.opens && entry.closes)
     .map(entry => ({
@@ -17,23 +19,20 @@ export function businessStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'RoofingContractor',
     name: business.name,
-    description: business.introduction,
+    description: business.description,
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    address: {
+    ...(address ? { address: {
       '@type': 'PostalAddress',
-      streetAddress: business.address.street,
-      addressLocality: business.address.city,
-      addressRegion: business.address.region,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.country,
-    },
-    areaServed: business.serviceAreas.map(area => ({
-      '@type': 'AdministrativeArea',
-      name: area,
-    })),
-    openingHoursSpecification,
+      streetAddress: [address.street, address.district].filter(Boolean).join(', '),
+      addressLocality: address.city,
+      ...(address.region ? { addressRegion: address.region } : {}),
+      ...(address.postalCode ? { postalCode: address.postalCode } : {}),
+      addressCountry: address.country,
+    } } : {}),
+    ...(served.length ? { areaServed: served.map(name => ({ '@type': 'AdministrativeArea', name })) } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
   };
 }
 

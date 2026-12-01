@@ -27,6 +27,10 @@ Bespoke inline SVG artwork lives in `components/art/`. Keep `site.config.json` i
 config shape: name, description, domain, optional timeZone, jamstacks.siteId/cdnUrl and optional
 provisioningId. Business data never goes there.
 
+The setup form writes the homepage headline and introduction, public contact details, coverage,
+yard address, opening schedule, contractor credentials, year established and workmanship terms.
+Project sheets live in content/projects.ts and are labeled as examples after provisioning.
+
 ## Styling: Tailwind CSS v4
 
 Use utilities in components. `app/tailwind.input.css` owns tokens, theme mappings, base styles, small

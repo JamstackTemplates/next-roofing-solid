@@ -45,12 +45,9 @@ export default function ContactPage() {
                 details directly to{' '}
                 <a className="text-link wrap-anywhere" href={`mailto:${business.email}`}>
                   {business.email}
-                </a>{' '}
-                or call{' '}
-                <a className="text-link" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
-                  {business.phone}
-                </a>
-                .
+                </a>{business.phone && <> or call{' '}
+                  <a className="text-link" href={`tel:${business.phoneTel}`}>{business.phone}</a>
+                </>}.
               </p>
               <p className="mt-4 rounded-ui border border-line bg-bg-band p-4 text-sm text-muted">
                 Inspection appointments and written estimates are confirmed only when our office
@@ -76,7 +73,7 @@ export default function ContactPage() {
         <aside aria-label="Contact details" className="grid content-start gap-6 lg:col-span-5">
           <div className="rounded-ui border border-line-strong bg-surface p-6">
             <p className="eyebrow">Estimating Desk</p>
-            <h2 className="mt-2 text-xl font-extrabold">Email &amp; phone</h2>
+            <h2 className="mt-2 text-xl font-extrabold">{business.phone ? 'Email & phone' : 'Email'}</h2>
 
             <div className="mt-4 space-y-3">
               <div>
@@ -102,24 +99,24 @@ export default function ContactPage() {
                   </p>
                   <a
                     className="font-mono text-base font-bold text-ink underline decoration-accent"
-                    href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                    href={`tel:${business.phoneTel}`}
                   >
                     {business.phone}
                   </a>
                 </div>
               ) : null}
 
-              <div className="border-t border-line pt-3">
-                <p className="font-mono text-[0.7rem] uppercase tracking-wider text-muted">
-                  Yard &amp; showroom
-                </p>
-                <p className="text-sm text-ink">{business.address.formatted}</p>
-                <p className="mt-1 font-mono text-xs text-copper">{business.licence}</p>
-              </div>
+              {(business.address || business.licence) && <div className="border-t border-line pt-3">
+                {business.address && <>
+                  <p className="font-mono text-[0.7rem] uppercase tracking-wider text-muted">Yard &amp; showroom</p>
+                  <address className="text-sm not-italic text-ink">{business.formattedAddress}</address>
+                </>}
+                {business.licence && <p className="mt-1 font-mono text-xs text-copper">{business.licence}</p>}
+              </div>}
             </div>
           </div>
 
-          <HoursTable hours={business.hours} />
+          <HoursTable hours={business.hours} heading={business.address ? undefined : "Office hours"} />
         </aside>
       </div>
     </>

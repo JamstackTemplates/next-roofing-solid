@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { roofingFaq } from '../../content/faq';
-import { formatServicePrice, services } from '../../content/services';
+import { formatServicePrice, serviceWarranty, services } from '../../content/services';
 import { PageHead } from '../../components/page-head';
 import { ServiceFilterCatalog } from '../../components/service-catalog';
 import { absoluteUrl } from '../../lib/paths';
@@ -8,7 +8,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Standing-seam metal, natural quarry slate, architectural composite shingles, flat TPO membranes, storm flashing repairs, and copper gutters in Portland, OR.',
+    'Standing-seam metal, natural quarry slate, architectural composite shingles, flat TPO membranes, storm flashing repairs, and copper gutters.',
   alternates: { canonical: absoluteUrl('/services/') },
 };
 
@@ -18,7 +18,7 @@ export default function ServicesPage() {
       <PageHead
         eyebrow="Roofing Systems & Repairs"
         specLabel="GUIDE PRICING IN USD"
-        title="Engineered systems for Pacific Northwest weather."
+        title="Roofing systems for pitched and flat roofs."
       >
         <p>
           Filter by roof type to compare wind ratings, lifespans, and guide price ranges per
@@ -70,7 +70,7 @@ export default function ServicesPage() {
                     <td className="px-4 py-3.5 font-mono text-xs font-bold text-accent-ink">
                       {formatServicePrice(service)}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-muted">{service.warranty}</td>
+                    <td className="px-4 py-3.5 text-xs text-muted">{serviceWarranty(service) || 'Ask about coverage'}</td>
                   </tr>
                 ))}
               </tbody>

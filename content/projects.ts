@@ -18,7 +18,7 @@ export interface CompletedProject {
   jobCode: string;
   /** Project title. */
   title: string;
-  /** Portland-area neighborhood or city. */
+  /** Neighborhood or city. */
   neighborhood: string;
   /** Completion year. */
   year: number;
@@ -37,6 +37,8 @@ export interface CompletedProject {
   /** Show in the home page preview ledger. */
   featured?: boolean;
 }
+
+export const projectsAreExamples = false;
 
 export const projects: readonly CompletedProject[] = [
   {
@@ -140,8 +142,8 @@ export function validateProjects(
     if (!serviceIds.has(project.serviceId)) {
       throw new Error(`projects[${project.id}]: unknown serviceId "${project.serviceId}"`);
     }
-    for (const field of ['jobCode', 'title', 'neighborhood', 'pitch', 'challenge', 'solution'] as const) {
-      if (!project[field] || !project[field].trim()) {
+    for (const field of ['jobCode', 'title', 'pitch', 'challenge', 'solution'] as const) {
+      if (!project[field]?.trim()) {
         throw new Error(`projects[${project.id}]: ${field} is required`);
       }
     }

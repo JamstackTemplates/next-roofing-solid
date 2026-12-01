@@ -1,21 +1,22 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { assemblyLayers, validateAssemblyLayers } from '../content/assembly.ts';
-import { business } from '../content/business.ts';
+import { business, headline } from '../content/business.ts';
 import { roofingFaq } from '../content/faq.ts';
 import { projects, validateProjects } from '../content/projects.ts';
-import { formatServicePrice, services, validateServices } from '../content/services.ts';
+import { formatServicePrice, serviceWarranty, services, validateServices } from '../content/services.ts';
 import { validateHours } from '../lib/hours.ts';
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
 test('business content has actionable required fields and valid hours', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'licence'] as const) {
+  for (const key of ['name', 'description', 'introduction', 'email'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.ok(business.address.formatted.trim(), 'business.address.formatted: required');
-  assert.ok(business.serviceAreas.length > 0, 'business.serviceAreas: at least one area required');
-  assert.doesNotThrow(() => validateHours(business.hours));
+  assert.ok(headline.trim(), 'Homepage headline is required');
+  if (business.phone) assert.match(business.phoneTel, /^\+?\d{5,32}$/);
+  if (business.address) assert.match(business.address.country, /^[A-Z]{2}$/);
+  if (business.hours.length) assert.doesNotThrow(() => validateHours(business.hours));
   assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
   assert.ok(business.enquiries.usefulToInclude.length, 'business.enquiries.usefulToInclude: include message guidance');
@@ -59,11 +60,11 @@ test('completed projects pass validation and enforce valid serviceId references'
     () =>
       validateProjects(
         projects.map(p =>
-          p.id === 'irvington-standing-seam' ? { ...p, serviceId: 'non-existent-system' } : p,
+          p.id === projects[0].id ? { ...p, serviceId: 'non-existent-system' } : p,
         ),
         services,
       ),
-    /irvington-standing-seam.*unknown serviceId/,
+    new RegExp(`${projects[0].id}.*unknown serviceId`),
   );
 });
 
@@ -80,11 +81,22 @@ test('structured data emits RoofingContractor schema and escapes closing script 
   assert.equal(schema['@type'], 'RoofingContractor');
   assert.equal(schema.name, business.name);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.address.addressLocality, 'Portland');
-  assert.equal(schema.openingHoursSpecification.length, 6);
+  assert.equal(schema.address?.addressLocality, business.address?.city);
+  assert.equal(schema.telephone, business.phone || undefined);
+  assert.equal(schema.description, business.description);
+  const coverage = business.serviceLocations.length ? business.serviceLocations : [business.serviceArea].filter(Boolean);
+  assert.deepEqual(schema.areaServed?.map(area => area.name) ?? [], coverage);
+  assert.equal(schema.openingHoursSpecification?.length ?? 0, business.hours.filter(day => day.opens).length);
 
   const value = { name: '</script><script>alert(1)</script>', text: '< & >' };
   const encoded = jsonLd(value);
   assert.ok(!encoded.includes('<'), 'JSON-LD must escape <');
   assert.deepEqual(JSON.parse(encoded), value);
+});
+
+test('workmanship text combines with the material warranty only where applicable', () => {
+  const system = { ...services[0], warranty: 'Material cover', workmanship: true };
+  const expected = ['Material cover', business.workmanshipWarranty].filter(Boolean).join(' · ');
+  assert.equal(serviceWarranty(system), expected);
+  assert.equal(serviceWarranty({ ...system, workmanship: false }), 'Material cover');
 });

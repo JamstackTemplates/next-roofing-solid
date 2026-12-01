@@ -19,9 +19,9 @@ To build and verify locally, run `npm run check` and `npm start`.
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Architectural roofline hero, structural spec strip, 4 featured roof systems, interactive 6-layer roof assembly cutaway, recent Portland project job sheets, inspection workflow, and `RoofingContractor` JSON-LD |
+| `/` | Architectural roofline hero, structural spec strip, 4 featured roof systems, interactive 6-layer roof assembly cutaway, roofing project job sheets, inspection workflow, and `RoofingContractor` JSON-LD |
 | `/services/` | Interactive category-filtered roofing systems & repairs catalog with guide pricing per square, side-by-side comparison table, and native `<details>` FAQ |
-| `/projects/` | Completed roof job sheets with architectural roof-shape silhouettes, Willamette Valley service areas, yard map, and office hours |
+| `/projects/` | Completed roof job sheets with architectural roof-shape silhouettes, configured service areas, an optional yard map, and office hours |
 | `/contact/` | Hosted Jamstacks support form when configured; visible public email fallback (`CopyEmail`), office hours, and helpful details checklist |
 | `/404.html` | Themed missing-shingle error page |
 
@@ -29,7 +29,7 @@ To build and verify locally, run `npm run check` and `npm start`.
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Business name, tagline, licence, phone, email, Pearl District yard address, service areas, weekly office hours, and enquiry message guidance |
+| `content/business.ts` | Setup literals for homepage copy, contact details, credentials, year established, workmanship cover, yard address, service areas and office hours |
 | `content/services.ts` | Roofing systems & repair catalog: IDs, categories, wind ratings, lifespans, guide prices per square (`pricePerSquareUsd`) / starting prices, `leadTime`, and `available` flags |
 | `content/projects.ts` | Completed project job sheets (`serviceId` references `content/services.ts`, pitch, squares, neighborhood, condition & scope) |
 | `content/assembly.ts` | Six structural layers for the interactive "Anatomy of a Solid Roof" cross-section |
@@ -45,8 +45,20 @@ To build and verify locally, run `npm run check` and `npm start`.
 
 - **Update guide pricing, lead times, or availability:** Edit `pricePerSquareUsd`, `startingPriceUsd`, `leadTime`, or `available` in `content/services.ts`, then run `npm run check`.
 - **Add a completed roof:** Append a new entry to `content/projects.ts` referencing an existing `serviceId` from `content/services.ts`.
-- **Change business name, phone, email, or hours:** Edit `content/business.ts` (and update `site.config.json`'s `name` when renaming).
+- **Change business details:** Use the portal setup form or edit the literals in `content/business.ts`. Set the name, site description, and time zone in `site.config.json`.
 - **Fonts:** Self-hosted via `@fontsource-variable/syne`, `@fontsource-variable/plus-jakarta-sans`, and `@fontsource/jetbrains-mono` (SIL Open Font License 1.1).
+
+## Jamstacks website setup
+
+The setup form sets the business name and description, homepage headline and introduction,
+public email and phone, service area and towns, yard address, office hours and time zone,
+contractor credentials, year established, and workmanship warranty. Leave optional fields blank
+to omit those details. For local edits, write opening hours as
+`Mo-Fr 09:00–17:00; Sa 09:00–12:00` or leave `openingSchedule` empty.
+
+The project sheets become examples when the configured business or coverage changes. Once
+you have replaced them with your own jobs in `content/projects.ts`, set
+`projectsAreExamples` to `false` to show the completed-roofs archive.
 
 ## Appearance and optional local-business features
 

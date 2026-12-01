@@ -1,0 +1,34 @@
+{
+  "domain": "cote-and-reed-roofing.example",
+  "values": {
+    "name": "Côté & Reed Roofing",
+    "description": "Pitched and flat roofing for homes and small businesses across Bristol. We repair leaks, renew weathered roofs and provide a written assessment before work starts.",
+    "headline": "Keep dry. Build for the long haul.",
+    "introduction": "From a slipping tile to water gathering on a flat roof, we find where the trouble starts. Our Bristol team explains your options and supplies a written scope for each repair or renewal.",
+    "email": "quotes@cote-and-reed-roofing.example",
+    "phone": "+44 117 496 0162",
+    "serviceArea": "Bristol & North Somerset",
+    "serviceLocations": "Bristol\nClifton\nBedminster\nLong Ashton\nPortishead\nNailsea\nClevedon",
+    "address": {
+      "streetAddress": "22 Midland Road",
+      "district": "Old Market",
+      "addressLocality": "Bristol",
+      "addressRegion": "Avon",
+      "postalCode": "BS2 0JT",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "09:15–16:45",
+      "tuesday": "09:15–16:45",
+      "wednesday": "09:15–16:45",
+      "thursday": "09:15–16:45",
+      "friday": "10:00–14:00",
+      "saturday": "",
+      "sunday": ""
+    },
+    "licence": "Trade registration R-4826 · Public liability cover",
+    "establishedYear": "2009",
+    "workmanshipWarranty": "15-year installation cover",
+    "timeZone": "Europe/London"
+  }
+}

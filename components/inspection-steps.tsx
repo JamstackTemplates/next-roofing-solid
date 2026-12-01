@@ -58,43 +58,44 @@ function YardCard({
   ctaLabel: string;
   children: ReactNode;
 }) {
+  const { address, formattedAddress, hours, phone, phoneTel } = business;
   return (
     <aside className="rounded-ui border border-slate-band-line bg-slate-band p-7 text-slate-band-ink lg:col-span-5">
       <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-slate-band-copper">
-        Pearl District Metal Shop &amp; Yard
+        {address ? 'Metal shop & yard' : 'Estimating desk'}
       </p>
       <h2 className="mt-2 text-2xl font-extrabold text-slate-band-ink">{heading}</h2>
       <p className="mt-3 text-sm text-slate-band-muted">{children}</p>
 
-      <dl className="mt-6 space-y-3 border-t border-slate-band-line pt-5 text-sm">
-        <div>
+      {(address || hours.length > 0 || phone) && <dl className="mt-6 space-y-3 border-t border-slate-band-line pt-5 text-sm">
+        {address && <div>
           <dt className="font-mono text-[0.7rem] uppercase tracking-wider text-slate-band-muted">
             Address
           </dt>
-          <dd className="mt-0.5 font-semibold text-slate-band-ink">{business.address.formatted}</dd>
-        </div>
-        <div>
+          <dd className="mt-0.5 font-semibold text-slate-band-ink">{formattedAddress}</dd>
+        </div>}
+        {hours.length > 0 && <div>
           <dt className="font-mono text-[0.7rem] uppercase tracking-wider text-slate-band-muted">
             Office status
           </dt>
           <dd className="mt-0.5 font-mono text-xs text-slate-band-copper">
-            <OpenBadge hours={business.hours} />
+            <OpenBadge hours={hours} />
           </dd>
-        </div>
-        <div>
+        </div>}
+        {phone && <div>
           <dt className="font-mono text-[0.7rem] uppercase tracking-wider text-slate-band-muted">
             Direct desk
           </dt>
           <dd className="mt-0.5 font-mono text-sm">
             <a
-              href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+              href={`tel:${phoneTel}`}
               className="text-slate-band-ink underline decoration-accent"
             >
-              {business.phone}
+              {phone}
             </a>
           </dd>
-        </div>
-      </dl>
+        </div>}
+      </dl>}
 
       <div className="mt-7 flex flex-wrap gap-3">
         <SiteLink href="/contact/" className="button button-on-slate w-full sm:w-auto">

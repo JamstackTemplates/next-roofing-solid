@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { assemblyLayers } from '../content/assembly';
-import { business } from '../content/business';
-import { projects } from '../content/projects';
+import { business, headline } from '../content/business';
+import { projects, projectsAreExamples } from '../content/projects';
 import { services } from '../content/services';
 import { RidgeDivider } from '../components/art/ridge-divider';
 import { Hero } from '../components/hero';
@@ -26,54 +26,42 @@ export default function HomePage() {
   return (
     <>
       <Hero>
-        <Hero.Eyebrow>Portland &amp; Willamette Valley · Est. 1998</Hero.Eyebrow>
-        <Hero.Heading>Roofs built to outlast the storm.</Hero.Heading>
-        <Hero.Introduction>
-          Standing-seam metal, Grade S1 quarry slate, architectural composite shingles, and
-          heat-welded flat membranes — fabricated with shop-bent copper and zinc flashing for
-          Pacific Northwest winters.
-        </Hero.Introduction>
+        <Hero.Eyebrow>{business.serviceArea || 'Residential & commercial roofing'}</Hero.Eyebrow>
+        <Hero.Heading>{headline}</Hero.Heading>
+        <Hero.Introduction>{business.introduction}</Hero.Introduction>
         <Hero.Actions>
           <Hero.PrimaryAction href="/contact/">Request a roof inspection</Hero.PrimaryAction>
           <Hero.SecondaryAction href="/services/">Explore roof systems</Hero.SecondaryAction>
         </Hero.Actions>
-        <Hero.Meta>
-          <span className="font-bold text-copper">
-            <OpenBadge hours={business.hours} />
-          </span>
-          <a
-            href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-            className="border-l border-line-strong pl-4 text-ink underline decoration-accent"
-          >
+        {(business.hours.length > 0 || business.phone || business.workmanshipWarranty) && <Hero.Meta>
+          {business.hours.length > 0 && <span className="font-bold text-copper"><OpenBadge hours={business.hours} /></span>}
+          {business.phone && <a href={`tel:${business.phoneTel}`} className="text-ink underline decoration-accent">
             {business.phone}
-          </a>
-          <span className="border-l border-line-strong pl-4">
-            10-year workmanship warranty
-          </span>
-        </Hero.Meta>
+          </a>}
+          {business.workmanshipWarranty && <span>{business.workmanshipWarranty}</span>}
+        </Hero.Meta>}
       </Hero>
 
       <SpecStrip>
-        <SpecStrip.Item
-          value={`${business.yearsInBusiness} YRS`}
-          label="In Portland Metro"
-          detail="Owner-led crews, never day-labor subs"
-        />
+        {business.establishedYear && <SpecStrip.Item
+          value={String(business.establishedYear)}
+          label="Year established"
+        />}
         <SpecStrip.Item
           value="140 MPH"
           label="Wind uplift rating"
           detail="Mechanically seamed metal & slate specs"
         />
-        <SpecStrip.Item
-          value={`${business.workmanshipWarrantyYears} YR`}
-          label="Workmanship guarantee"
-          detail="Covers every valley, curb & ridge vent"
-        />
-        <SpecStrip.Item
-          value="#214890"
-          label="Oregon CCB licensed"
-          detail="Bonded & insured residential + commercial"
-        />
+        {business.workmanshipWarranty && <SpecStrip.Item
+          value={business.warrantyYears ? `${business.warrantyYears} YR` : 'Workmanship'}
+          label="Installation cover"
+          detail={business.workmanshipWarranty}
+        />}
+        {business.licence && <SpecStrip.Item
+          value={business.licenceShort}
+          label="Contractor credentials"
+          detail={business.licence === business.licenceShort ? undefined : business.licence.slice(business.licenceShort.length + 3)}
+        />}
       </SpecStrip>
 
       {/* Section 3: Architectural Material Swatch Boards on Sandstone Band */}
@@ -87,7 +75,7 @@ export default function HomePage() {
               </h2>
               <p className="mt-3 text-muted">
                 Every replacement includes full tear-off, decking inspection, ice-and-water
-                shielding, and custom sheet-metal flashing bent in our Pearl District shop.
+                shielding, and custom sheet-metal flashing at roof junctions.
               </p>
             </div>
             <SiteLink href="/services/" className="button button-quiet">
@@ -128,15 +116,14 @@ export default function HomePage() {
             <div className="max-w-2xl">
               <p className="eyebrow">Field Archive</p>
               <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
-                Recent roofs across Portland neighborhoods.
+                {projectsAreExamples ? 'Explore example roof projects.' : 'Recent roofing projects.'}
               </h2>
               <p className="mt-3 text-muted">
-                From 1920s Laurelhurst Craftsman restorations to standing-seam conversions under
-                heavy Douglas fir canopy.
+                See how different roofing assemblies address leaks, wind damage and wear.
               </p>
             </div>
             <SiteLink href="/projects/" className="button button-quiet">
-              View all completed roofs
+              {projectsAreExamples ? 'View all project examples' : 'View all completed roofs'}
             </SiteLink>
           </div>
 
@@ -144,7 +131,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 6: Inspection Process & Pearl District Yard Card */}
+      {/* Section 6: Inspection process and contact card */}
       <InspectionBand>
         <InspectionBand.StepsColumn
           eyebrow="How an inspection works"
@@ -169,11 +156,12 @@ export default function HomePage() {
         </InspectionBand.StepsColumn>
 
         <InspectionBand.YardCard
-          heading="Visit the sheet-metal shop or request an inspection."
+          heading={business.address ? 'Visit the yard or request an inspection.' : 'Request a roof inspection.'}
           ctaLabel="Request a roof inspection"
         >
-          Stop by our Pearl District showroom to compare matte steel seam profiles, unfading
-          quarry slate samples, and soldered copper gutters in person.
+          {business.address
+            ? 'Get in touch to ask about visiting the yard and viewing roofing samples.'
+            : 'Tell us what you’ve noticed and we’ll explain what to expect from an on-site assessment.'}
         </InspectionBand.YardCard>
       </InspectionBand>
 

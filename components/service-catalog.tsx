@@ -4,6 +4,7 @@ import { useState } from 'react';
 import {
   SERVICE_CATEGORIES,
   formatServicePrice,
+  serviceWarranty,
   type RoofingService,
   type ServiceCategory,
 } from '../content/services';
@@ -11,6 +12,7 @@ import { MaterialProfileArt } from './art/material-profile-art';
 import { SiteLink } from './site-link';
 
 export function ServiceSwatchBoard({ service }: { service: RoofingService }) {
+  const warranty = serviceWarranty(service);
   return (
     <article className="flex flex-col overflow-hidden rounded-ui border border-line-strong bg-surface">
       <div className="border-b border-line bg-surface-raised">
@@ -54,10 +56,10 @@ export function ServiceSwatchBoard({ service }: { service: RoofingService }) {
               {service.windRatingMph ? `${service.windRatingMph} mph rated` : service.bestPitch}
             </dd>
           </div>
-          <div>
+          {warranty && <div>
             <dt className="font-mono uppercase tracking-wider text-muted">Warranty</dt>
-            <dd className="mt-0.5 font-mono text-xs font-medium text-ink">{service.warranty}</dd>
-          </div>
+            <dd className="mt-0.5 font-mono text-xs font-medium text-ink">{warranty}</dd>
+          </div>}
         </dl>
       </div>
     </article>

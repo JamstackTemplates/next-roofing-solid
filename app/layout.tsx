@@ -10,21 +10,20 @@ import { ThemeScript } from 'jamstacks/server';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
 import { business } from '../content/business';
-import { absoluteUrl } from '../lib/paths';
 import { site } from '../lib/site';
 import './tailwind.input.css';
 
-const ogImage = absoluteUrl('/og.png');
+const ogImage = site.url ? `${site.url}/og.png` : undefined;
 
 export const metadata: Metadata = {
   title: { default: business.name, template: `%s — ${business.name}` },
-  description: site.description || business.introduction,
+  description: site.description || business.description,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
   openGraph: {
     type: 'website',
     siteName: business.name,
     title: business.name,
-    description: site.description || business.introduction,
+    description: site.description || business.description,
     ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name} — Residential and commercial roofing` }] } : {}),
   },
   twitter: {

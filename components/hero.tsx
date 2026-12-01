@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { business } from '../content/business';
 import { HeroRoofElevation } from './art/hero-roof-elevation';
 import { SiteLink } from './site-link';
 
@@ -8,9 +9,9 @@ function HeroSection({ children }: ContentProps) {
   return (
     <section className="seam-surface border-b border-line-strong bg-bg">
       <div className="wrap grid items-center gap-10 py-10 lg:grid-cols-12 lg:gap-12 lg:py-16">
-        <div className="lg:col-span-6">{children}</div>
+        <div className="min-w-0 lg:col-span-6">{children}</div>
         <div className="lg:col-span-6">
-          <HeroRoofElevation className="w-full h-auto drop-shadow-sm" />
+          <HeroRoofElevation licence={business.licenceShort} className="w-full h-auto drop-shadow-sm" />
         </div>
       </div>
     </section>
@@ -23,7 +24,7 @@ function Eyebrow({ children }: ContentProps) {
 
 function Heading({ children }: ContentProps) {
   return (
-    <h1 className="mt-3 text-4xl font-extrabold leading-[1.03] tracking-tight sm:text-5xl lg:text-[3.65rem]">
+    <h1 className="mt-3 text-4xl font-extrabold leading-[1.03] tracking-tight wrap-anywhere sm:text-5xl lg:text-[3.65rem]">
       {children}
     </h1>
   );
@@ -55,7 +56,7 @@ function SecondaryAction({ href, children }: { href: string; children: ReactNode
 
 function Meta({ children }: ContentProps) {
   return (
-    <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-5 font-mono text-xs text-muted">
+    <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-5 font-mono text-xs text-muted [&>*+*]:border-l [&>*+*]:border-line-strong [&>*+*]:pl-4">
       {children}
     </div>
   );

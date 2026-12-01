@@ -10,9 +10,9 @@ export interface AssemblyLayer {
   order: number;
   /** Short layer name shown on the callout button. */
   name: string;
-  /** Exact material grade installed by Ridgeway Slate & Seam. */
+  /** Example material grade. */
   material: string;
-  /** What this layer protects against in Pacific Northwest weather. */
+  /** What this layer protects against. */
   purpose: string;
   /** Measurable installation standard. */
   standard: string;
@@ -71,7 +71,7 @@ export const assemblyLayers: readonly AssemblyLayer[] = [
     material: '24-ga hemmed drip edge, W-profile valleys, and 16-oz copper step flashing',
     purpose:
       'Channels concentrated runoff clear of fascia boards and seals roof-to-wall intersections permanently without relying on caulk.',
-    standard: 'All flashing custom-bent in our Pearl District metal shop',
+    standard: 'Shop-bent flashing shaped to fit roof junctions',
   },
 ];
 

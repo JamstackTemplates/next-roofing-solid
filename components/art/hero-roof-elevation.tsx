@@ -1,7 +1,7 @@
 /**
- * Front elevation of a Portland Craftsman: a hipped quarry-slate main roof with a
+ * Front elevation of a Craftsman home: a hipped quarry-slate main roof with a
  * standing-seam shed dormer and porch, a fish-scale front gable, brick chimney,
- * copper gutters, Douglas firs, Mt Hood beyond and a storm cell rolling in.
+ * copper gutters, firs and a storm cell rolling in.
  * Every colour is a theme token so it follows light and dark mode.
  */
 
@@ -41,7 +41,7 @@ function Window({ x, y, w, h, cols = 1 }: { x: number; y: number; w: number; h: 
   );
 }
 
-export function HeroRoofElevation({ className = 'w-full h-auto' }: { className?: string }) {
+export function HeroRoofElevation({ licence = '', className = 'w-full h-auto' }: { licence?: string; className?: string }) {
   return (
     <svg
       viewBox="0 0 640 480"
@@ -52,9 +52,9 @@ export function HeroRoofElevation({ className = 'w-full h-auto' }: { className?:
     >
       <title id="hero-roof-title">Architectural elevation of a slate and standing-seam Craftsman roof</title>
       <desc id="hero-roof-desc">
-        Drawing of a Portland Craftsman home with a hipped quarry-slate roof, terracotta ridge and hip caps, a
+        Drawing of a Craftsman home with a hipped quarry-slate roof, terracotta ridge and hip caps, a
         standing-seam shed dormer and porch roof, a fish-scale shingled front gable, brick chimney with copper
-        flashing and half-round copper gutters, framed by Douglas firs with Mount Hood and a storm cloud behind.
+        flashing and half-round copper gutters, framed by firs with a mountain and storm cloud behind.
       </desc>
 
       <defs>
@@ -94,12 +94,12 @@ export function HeroRoofElevation({ className = 'w-full h-auto' }: { className?:
       <rect x="18" y="18" width="604" height="444" fill="url(#hero-grid)" />
 
       <g fontFamily="var(--font-mono)" fontSize="10" fill="var(--muted)" letterSpacing="1.2">
-        <text x="34" y="40">ELEV. A-01 // NORTHWEST STORM SPEC</text>
+        <text x="34" y="40">ELEV. A-01 // STANDING SEAM &amp; SLATE</text>
         <text x="606" y="40" textAnchor="end" fill="var(--accent-ink)" fontWeight="700">140 MPH UPLIFT</text>
       </g>
       <line x1="34" y1="50" x2="606" y2="50" stroke="var(--line)" strokeWidth="1" />
 
-      {/* Mt Hood beyond */}
+      {/* Distant ridge */}
       <path
         d="M18 262L92 226L150 170L176 138L196 130L214 142L262 176L340 214L420 236L520 250L622 240V300H18Z"
         fill="var(--bg-band)"
@@ -272,7 +272,7 @@ export function HeroRoofElevation({ className = 'w-full h-auto' }: { className?:
         <text x="48" y="436" fill="var(--text)" fontWeight="700">SCALE 1/4&quot; = 1&apos;-0&quot;</text>
         <text x="200" y="436">DECK: 5/8&quot; CDX</text>
         <text x="334" y="436">MEMBRANE: 250°F I&amp;W</text>
-        <text x="592" y="436" textAnchor="end" fill="var(--accent-ink)" fontWeight="700">CCB #214890</text>
+        {licence && licence.length <= 26 && <text x="592" y="436" textAnchor="end" fill="var(--accent-ink)" fontSize="8" fontWeight="700">{licence}</text>}
       </g>
     </svg>
   );

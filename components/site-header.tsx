@@ -5,22 +5,23 @@ import { EaveTrim } from './art/eave-trim';
 import { SiteLink } from './site-link';
 
 export function SiteHeader() {
+  const subline = [business.addressLocality, business.licenceShort].filter(Boolean).join(' · ');
   return (
     <header className="site-header">
       <div className="bg-surface">
         <div className="wrap flex min-h-20 flex-wrap items-center justify-between gap-x-4 gap-y-3 py-3">
           <SiteLink
             href="/"
-            className="flex items-center gap-3 text-ink no-underline hover:no-underline"
+            className="flex min-w-0 items-center gap-3 text-ink no-underline hover:no-underline"
           >
             <BrandMark className="h-9 w-9 shrink-0" />
-            <span className="flex flex-col leading-none">
+            <span className="flex min-w-0 flex-col leading-none wrap-anywhere">
               <span className="font-display text-base font-extrabold tracking-tight sm:text-lg">
                 {business.name}
               </span>
-              <span className="mt-1 hidden font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted sm:inline">
-                Portland, OR · CCB #214890
-              </span>
+              {subline && <span className="mt-1 hidden font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted sm:inline">
+                {subline}
+              </span>}
             </span>
           </SiteLink>
   
